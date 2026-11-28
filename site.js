@@ -51,3 +51,6 @@ document.documentElement.classList.add('js');
     requestAnimationFrame(draw)}
   requestAnimationFrame(draw);
 })();
+(function(){var t=document.querySelector('.top');if(!t)return;
+  function f(){t.classList.toggle('solid',scrollY>24)}
+  addEventListener('scroll',f,{passive:true});f();})();
