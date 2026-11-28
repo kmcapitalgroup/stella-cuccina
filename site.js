@@ -6,7 +6,8 @@ document.documentElement.classList.add('js');
   function set(v){d.dataset.l=v;d.lang=v;
     document.querySelectorAll('img[data-fr]').forEach(function(i){i.src=i.dataset[v]});
     document.querySelectorAll('.lang').forEach(function(b){b.textContent=v==='fr'?'English':'Français'});
-    try{localStorage.setItem(k,v)}catch(e){}}
+    try{localStorage.setItem(k,v)}catch(e){}
+    document.dispatchEvent(new CustomEvent('sc:lang',{detail:v}))}
   set(l);
   document.addEventListener('click',function(e){if(e.target.closest('.lang'))set(d.dataset.l==='fr'?'en':'fr')});
   if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.15});
@@ -54,3 +55,29 @@ document.documentElement.classList.add('js');
 (function(){var t=document.querySelector('.top');if(!t)return;
   function f(){t.classList.toggle('solid',scrollY>24)}
   addEventListener('scroll',f,{passive:true});f();})();
+
+// trailer: inline player + modal, language-aware
+(function(){
+  var d=document.documentElement,inl=document.getElementById('tvideo'),dlg=document.getElementById('tmodal');
+  if(!inl)return;
+  var box=inl.closest('.player'),big=box.querySelector('.bigplay'),mv=dlg&&dlg.querySelector('video');
+  function want(v){return v.dataset[d.dataset.l]||v.dataset.fr}
+  // swap the file for the current language; keeps position and play state once started
+  function sync(v){var s=want(v);if(v.getAttribute('src')===s)return;
+    var started=v.currentTime>0&&!v.ended,t=v.currentTime,playing=!v.paused;
+    v.setAttribute('src',s);
+    if(started){v.load();v.addEventListener('loadedmetadata',function(){try{v.currentTime=t}catch(e){}if(playing){var p=v.play();if(p&&p.catch)p.catch(function(){})}},{once:true})}}
+  function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  sync(inl);
+  document.addEventListener('sc:lang',function(){sync(inl);if(mv&&dlg.open)sync(mv)});
+  big.addEventListener('click',function(){play(inl);inl.focus()});
+  inl.addEventListener('play',function(){box.classList.add('on')});
+  inl.addEventListener('ended',function(){box.classList.remove('on')});
+  var modal=dlg&&typeof dlg.showModal==='function';
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-trailer]');if(!b)return;
+    if(!modal)return;                      // no <dialog>: the link scrolls to the inline player
+    e.preventDefault();inl.pause();mv.setAttribute('src',want(mv));dlg.showModal();play(mv)});
+  if(!dlg)return;
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.x'))dlg.close()});
+  dlg.addEventListener('close',function(){mv.pause();mv.removeAttribute('src');mv.load()});
+})();

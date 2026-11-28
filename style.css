@@ -139,3 +139,27 @@ h1 em{background:linear-gradient(100deg,#f6bd4d 20%,#fff1c4 40%,#f6bd4d 60%);bac
 .glow{position:fixed;width:520px;height:520px;border-radius:50%;left:0;top:0;margin:-260px 0 0 -260px;pointer-events:none;z-index:0;background:radial-gradient(circle,#f6bd4d14,#f6bd4d00 65%);transform:translate3d(var(--gx,-999px),var(--gy,-999px),0)}
 @media(hover:none){.glow{display:none}}
 @media(prefers-reduced-motion:reduce){.hero::before,.btn,.btn::after,h1 em,.lights circle,.end img.ico{animation:none}.hero .wrap>*,.feat .txt>*,.feat .tilt{opacity:1;transform:none;animation:none;transition:none}#bokeh,.glow{display:none}.shot img{transform:none}}
+
+/* ---------- trailer ---------- */
+button.btn,a.btn{border:0;cursor:pointer;line-height:1.2}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn.red{background:linear-gradient(#f2674f,#d23a22);box-shadow:0 5px 0 #8f2413,0 12px 26px #0009;animation:none}
+.btn.red:active{box-shadow:0 2px 0 #8f2413}
+.trailer{padding-bottom:20px;text-align:center}
+.trailer h2{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 26px}
+.player{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r);border:3px solid var(--gold);box-shadow:0 0 0 6px #0005,0 30px 60px -18px #000,0 0 80px -30px #f6bd4d88;overflow:hidden;background:#000 url(video/poster.jpg) center/cover no-repeat}
+.player video,.tmodal video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.bigplay{position:absolute;inset:0;margin:auto;width:clamp(72px,12vw,112px);height:clamp(72px,12vw,112px);border-radius:50%;border:4px solid var(--cream);background:linear-gradient(#f2674f,#d23a22);box-shadow:0 6px 0 #8f2413,0 16px 40px #000b;color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.bigplay svg{width:46%;height:46%;fill:currentColor;margin-left:6%}
+.bigplay:hover{transform:scale(1.08)}
+.bigplay::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #fff3df88;animation:ring 2.2s ease-out infinite}
+@keyframes ring{to{transform:scale(1.55);opacity:0}}
+.player.on .bigplay{display:none}
+.tmodal{border:0;padding:0;background:none;overflow:visible;width:min(1100px,94vw,calc(84vh*16/9));max-width:none;max-height:none;color:var(--cream)}
+.tmodal::backdrop{background:#0b0806eb}
+.tmodal video{aspect-ratio:16/9;height:auto;border-radius:var(--r);border:3px solid var(--gold);box-shadow:0 30px 80px #000}
+.tmodal[open]{animation:tin .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes tin{from{opacity:0;transform:scale(.92)}}
+.tmodal .x{position:absolute;right:-6px;top:-52px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#000a;color:var(--cream);font:700 26px/1 "Nunito",sans-serif;cursor:pointer}
+.tmodal .x:hover{border-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){.bigplay::after,.tmodal[open]{animation:none}.bigplay{transition:none}}
