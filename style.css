@@ -34,6 +34,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:21px;text-decoration:none;color:#fff;background:linear-gradient(#58c873,#2f9a4b);box-shadow:0 5px 0 #1f6e34,0 12px 26px #0009;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #1f6e34}
+.store{display:inline-flex;border-radius:10px;transition:transform .15s,filter .15s}
+.store img{display:block;height:54px;width:auto}
+.store:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.store:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .soon{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:14px;background:#000a;border:1.5px solid var(--line);font-weight:800;font-size:15px;line-height:1.2}
 .soon small{display:block;font-weight:600;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.8px}
 .soon svg{width:24px;height:24px;fill:var(--cream);flex:none}
